@@ -1,0 +1,625 @@
+{
+    "report_version": "1.0.0",
+    "dataset_name": "car_price_feature_engineered",
+    "created_at_utc": "2026-12-13T11:54:44.769356+00:00",
+    "dataset_transformation": {
+        "original_rows": 19237,
+        "rows_after_duplicate_removal": 18924,
+        "final_rows": 18574,
+        "final_columns": 34,
+        "duplicates_removed": 313,
+        "outlier_records_removed": 350,
+        "total_records_removed": 663,
+        "retention_percentage": 96.553517,
+        "removal_percentage": 3.446483
+    },
+    "missing_value_quality": {
+        "total_cells": 631516,
+        "total_missing_values": 13368,
+        "overall_missing_percentage": 2.116811,
+        "rows_with_missing_values": 5840,
+        "complete_rows": 12734,
+        "complete_row_percentage": 68.5582,
+        "columns_with_missing_values": 11,
+        "original_predictor_missing_values": 6330,
+        "engineered_predictor_missing_values": 7038,
+        "imputation_completed": false,
+        "column_details": [
+            {
+                "feature": "Levy",
+                "missing_count": 5434,
+                "missing_percentage": 29.255949,
+                "feature_group": "original_predictors"
+            },
+            {
+                "feature": "Log_levy",
+                "missing_count": 5434,
+                "missing_percentage": 29.255949,
+                "feature_group": "engineered_predictors"
+            },
+            {
+                "feature": "Mileage_per_year",
+                "missing_count": 716,
+                "missing_percentage": 3.854851,
+                "feature_group": "engineered_predictors"
+            },
+            {
+                "feature": "Mileage",
+                "missing_count": 705,
+                "missing_percentage": 3.795628,
+                "feature_group": "original_predictors"
+            },
+            {
+                "feature": "Log_mileage",
+                "missing_count": 705,
+                "missing_percentage": 3.795628,
+                "feature_group": "engineered_predictors"
+            },
+            {
+                "feature": "Engine_volume_per_cylinder",
+                "missing_count": 166,
+                "missing_percentage": 0.893722,
+                "feature_group": "engineered_predictors"
+            },
+            {
+                "feature": "Cylinders",
+                "missing_count": 123,
+                "missing_percentage": 0.662216,
+                "feature_group": "original_predictors"
+            },
+            {
+                "feature": "Engine volume",
+                "missing_count": 46,
+                "missing_percentage": 0.247658,
+                "feature_group": "original_predictors"
+            },
+            {
+                "feature": "Prod. year",
+                "missing_count": 17,
+                "missing_percentage": 0.091526,
+                "feature_group": "original_predictors"
+            },
+            {
+                "feature": "Vehicle_age",
+                "missing_count": 17,
+                "missing_percentage": 0.091526,
+                "feature_group": "engineered_predictors"
+            },
+            {
+                "feature": "Airbags",
+                "missing_count": 5,
+                "missing_percentage": 0.026919,
+                "feature_group": "original_predictors"
+            }
+        ]
+    },
+    "target_variable_quality": {
+        "target_column": "Price",
+        "dtype": "int64",
+        "count": 18574,
+        "missing_count": 0,
+        "unique_count": 2286,
+        "minimum": 100.0,
+        "maximum": 872946.0,
+        "mean": 17520.441638850007,
+        "median": 13485.0,
+        "standard_deviation": 19846.14126473409,
+        "variance": 393869323.0997812,
+        "first_quartile": 5893.0,
+        "third_quartile": 22580.0,
+        "skewness": 8.605976332999026,
+        "excess_kurtosis": 252.90628119778432,
+        "non_positive_values": 0,
+        "target_transformation_applied": false
+    },
+    "outlier_treatment": {
+        "documented_treatment_actions": 34,
+        "affected_features": [
+            "Fuel type",
+            "Engine volume",
+            "Cylinders",
+            "Price",
+            "Mileage",
+            "Mileage_missing",
+            "Engine_volume_missing",
+            "Prod. year",
+            "Prod_year_missing",
+            "Cylinders_missing",
+            "Levy",
+            "Levy_missing",
+            "Airbags",
+            "Airbags_missing",
+            "Modern_zero_airbags"
+        ],
+        "total_records_removed": 350,
+        "treatment_history": [
+            {
+                "Feature": "Fuel type",
+                "Issue": "Incorrect electric vehicle specification",
+                "Action": "Domain-based correction",
+                "Affected Records": 2,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Engine volume",
+                "Issue": "Incorrect electric vehicle specification",
+                "Action": "Domain-based correction",
+                "Affected Records": 1,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Cylinders",
+                "Issue": "Incorrect electric vehicle specification",
+                "Action": "Domain-based correction",
+                "Affected Records": 2,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Price",
+                "Issue": "Extremely low target values",
+                "Action": "Remove records with Price below 100",
+                "Affected Records": 349,
+                "Removed Records": 349
+            },
+            {
+                "Feature": "Price",
+                "Issue": "Implausible extreme target value",
+                "Action": "Remove anomalous Opel Combo record",
+                "Affected Records": 1,
+                "Removed Records": 1
+            },
+            {
+                "Feature": "Mileage",
+                "Issue": "Negative mileage",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Mileage",
+                "Issue": "Zero mileage",
+                "Action": "Convert to NaN",
+                "Affected Records": 659,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Mileage",
+                "Issue": "Extreme mileage",
+                "Action": "Convert to NaN",
+                "Affected Records": 46,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Mileage_missing",
+                "Issue": "Unavailable mileage information",
+                "Action": "Create missing value indicator",
+                "Affected Records": 705,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Engine volume",
+                "Issue": "Negative engine volume",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Engine volume",
+                "Issue": "Invalid zero engine volume",
+                "Action": "Convert to NaN",
+                "Affected Records": 6,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Engine volume",
+                "Issue": "Unreliable small engine volume",
+                "Action": "Convert to NaN",
+                "Affected Records": 40,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Engine volume",
+                "Issue": "Extreme engine volume",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Engine volume",
+                "Issue": "Suspected Hyundai Sonata decimal error",
+                "Action": "Correct 20.0 to 2.0",
+                "Affected Records": 2,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Engine_volume_missing",
+                "Issue": "Unavailable engine volume information",
+                "Action": "Create missing value indicator",
+                "Affected Records": 46,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Prod. year",
+                "Issue": "Potential model-year inconsistencies",
+                "Action": "Convert to NaN",
+                "Affected Records": 17,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Prod_year_missing",
+                "Issue": "Unavailable production year",
+                "Action": "Create missing value indicator",
+                "Affected Records": 17,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Cylinders",
+                "Issue": "Invalid zero cylinders",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Cylinders",
+                "Issue": "Negative cylinder count",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Cylinders",
+                "Issue": "Fractional cylinder count",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Cylinders",
+                "Issue": "Unreliable configurations",
+                "Action": "Convert to NaN",
+                "Affected Records": 83,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Cylinders",
+                "Issue": "Extreme cylinder count",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Cylinders",
+                "Issue": "Unreliable V10 and V12",
+                "Action": "Convert to NaN",
+                "Affected Records": 40,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Cylinders_missing",
+                "Issue": "Unavailable cylinder information",
+                "Action": "Create missing value indicator",
+                "Affected Records": 123,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Levy",
+                "Issue": "Negative levy",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Levy",
+                "Issue": "Potentially unreliable Hyundai Sonata levy",
+                "Action": "Convert to NaN",
+                "Affected Records": 2,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Levy_missing",
+                "Issue": "Unavailable levy information",
+                "Action": "Create or update missing value indicator",
+                "Affected Records": 5434,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Airbags",
+                "Issue": "Negative airbag count",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Airbags",
+                "Issue": "Fractional airbag count",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Airbags",
+                "Issue": "Extreme airbag count",
+                "Action": "Convert to NaN",
+                "Affected Records": 0,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Airbags",
+                "Issue": "Historical inconsistency",
+                "Action": "Convert to NaN",
+                "Affected Records": 3,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Airbags",
+                "Issue": "Early high airbag count",
+                "Action": "Convert to NaN",
+                "Affected Records": 2,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Airbags_missing",
+                "Issue": "Unavailable airbag information",
+                "Action": "Create missing value indicator",
+                "Affected Records": 5,
+                "Removed Records": 0
+            },
+            {
+                "Feature": "Modern_zero_airbags",
+                "Issue": "Modern vehicles with zero airbags",
+                "Action": "Create anomaly indicator",
+                "Affected Records": 1742,
+                "Removed Records": 0
+            }
+        ]
+    },
+    "duplicate_predictor_profiles": {
+        "exact_duplicate_records": 0,
+        "duplicate_identifiers": 0,
+        "unique_predictor_profiles": 15168,
+        "repeated_predictor_profile_groups": 1261,
+        "records_in_repeated_profiles": 4667,
+        "repeated_profile_record_percentage": 25.126521,
+        "groups_with_identical_prices": 1030,
+        "groups_with_different_prices": 231,
+        "repeated_profiles_removed": false,
+        "recommended_split_strategy": "Group-based splitting"
+    },
+    "validation_summary": {
+        "total_checks": 58,
+        "passed_checks": 58,
+        "failed_checks": 0,
+        "validation_stages": {
+            "final_feature_engineering_validation": {
+                "total_checks": 25,
+                "passed_checks": 25,
+                "failed_checks": 0,
+                "all_passed": true,
+                "checks": {
+                    "Expected observation count": true,
+                    "Expected column count": true,
+                    "Expected predictor count": true,
+                    "Correct feature composition": true,
+                    "No duplicate rows": true,
+                    "No duplicate identifiers": true,
+                    "No duplicate column names": true,
+                    "No missing target values": true,
+                    "No missing identifiers": true,
+                    "No missing categorical values": true,
+                    "No missing binary values": true,
+                    "Valid binary values": true,
+                    "No infinite numerical values": true,
+                    "Expected missing value count": true,
+                    "Numerical domain constraints passed": true,
+                    "Binary feature validation passed": true,
+                    "Logical consistency checks passed": true,
+                    "No constant predictors": true,
+                    "Feature source audit passed": true,
+                    "Target integrity checks passed": true,
+                    "Identifier integrity checks passed": true,
+                    "Original target values preserved": true,
+                    "Target excluded from predictors": true,
+                    "Identifier excluded from predictors": true,
+                    "Dataset unchanged during final validation": true
+                }
+            },
+            "export_preparation_validation": {
+                "total_checks": 11,
+                "passed_checks": 11,
+                "failed_checks": 0,
+                "all_passed": true,
+                "checks": {
+                    "Expected row count": true,
+                    "Expected column count": true,
+                    "Target column exists": true,
+                    "Identifier column exists": true,
+                    "Expected predictor count": true,
+                    "No duplicate column names": true,
+                    "No duplicate records": true,
+                    "Unique identifiers": true,
+                    "No missing identifiers": true,
+                    "No missing target values": true,
+                    "No infinite numerical values": true
+                }
+            },
+            "preliminary_dataset_export_validation": {
+                "total_checks": 7,
+                "passed_checks": 7,
+                "failed_checks": 0,
+                "all_passed": true,
+                "checks": {
+                    "CSV file exists": true,
+                    "Parquet file exists": true,
+                    "CSV file is not empty": true,
+                    "Parquet file is not empty": true,
+                    "Dataset shape preserved": true,
+                    "Missing values preserved": true,
+                    "Source dataset unchanged": true
+                }
+            },
+            "feature_schema_validation": {
+                "total_checks": 15,
+                "passed_checks": 15,
+                "failed_checks": 0,
+                "all_passed": true,
+                "checks": {
+                    "Schema file exists": true,
+                    "Schema file is not empty": true,
+                    "Valid JSON round-trip": true,
+                    "Correct row count": true,
+                    "Correct column count": true,
+                    "All columns documented": true,
+                    "Column order preserved": true,
+                    "Correct target column": true,
+                    "Correct identifier column": true,
+                    "Correct predictor count": true,
+                    "Feature groups cover all columns": true,
+                    "Feature types cover all columns": true,
+                    "Data types correctly documented": true,
+                    "Missing counts correctly documented": true,
+                    "Categorical domains correctly documented": true
+                }
+            }
+        }
+    },
+    "remaining_limitations": [
+        {
+            "id": "DQ-01",
+            "issue": "Missing numerical values",
+            "severity": "High",
+            "description": "Missing numerical values remain in original and engineered predictors.",
+            "recommendation": "Fit imputation strategies using training data only."
+        },
+        {
+            "id": "DQ-02",
+            "issue": "Repeated predictor profiles",
+            "severity": "High",
+            "description": "Identical predictor profiles may occur across multiple records.",
+            "recommendation": "Use group-based dataset partitioning to prevent profile overlap."
+        },
+        {
+            "id": "DQ-03",
+            "issue": "Target distribution skewness",
+            "severity": "Medium",
+            "description": "The target variable has a strongly right-skewed distribution.",
+            "recommendation": "Compare original and log-transformed target modeling approaches."
+        },
+        {
+            "id": "DQ-04",
+            "issue": "High-cardinality categorical features",
+            "severity": "High",
+            "description": "Model and Manufacturer_Model contain many unique and rare categories.",
+            "recommendation": "Fit categorical encoding and rare-category grouping using training data only."
+        },
+        {
+            "id": "DQ-05",
+            "issue": "Feature redundancy",
+            "severity": "Medium",
+            "description": "Several predictors are deterministically related or strongly associated.",
+            "recommendation": "Perform model-specific feature selection using training data only."
+        },
+        {
+            "id": "DQ-06",
+            "issue": "Near-constant binary features",
+            "severity": "Medium",
+            "description": "Several binary predictors have very low positive frequencies.",
+            "recommendation": "Evaluate their predictive contribution before feature removal."
+        },
+        {
+            "id": "DQ-07",
+            "issue": "Levy availability at inference",
+            "severity": "High",
+            "description": "Levy availability for future predictions has not been confirmed.",
+            "recommendation": "Verify inference-time availability and compare models with and without Levy."
+        },
+        {
+            "id": "DQ-08",
+            "issue": "Vehicle age reference year",
+            "severity": "Medium",
+            "description": "Vehicle age depends on a fixed reference year.",
+            "recommendation": "Maintain a consistent reference-year policy during training and deployment."
+        },
+        {
+            "id": "DQ-09",
+            "issue": "Target-based dataset filtering",
+            "severity": "High",
+            "description": "Target-based anomaly treatment was performed before dataset partitioning.",
+            "recommendation": "Document the restricted target population and avoid further test-based filtering."
+        },
+        {
+            "id": "DQ-10",
+            "issue": "Dataset-wide exploratory analysis",
+            "severity": "Medium",
+            "description": "Exploratory analysis was performed before dataset partitioning.",
+            "recommendation": "Reserve the test partition for final evaluation and avoid further test-informed preprocessing or model selection."
+        }
+    ],
+    "dataset_readiness": {
+        "data_cleaning_completed": true,
+        "feature_engineering_completed": true,
+        "ready_for_data_partitioning": true,
+        "ready_for_direct_model_training": false,
+        "requires_additional_preprocessing": true,
+        "full_export_integrity_validated": true
+    },
+    "updated_at_utc": "2026-12-13T12:34:52.212417+00:00",
+    "export_integrity_validation": {
+        "parquet_round_trip_passed": true,
+        "csv_round_trip_passed": true,
+        "cross_file_metadata_validation_passed": true,
+        "parquet_checks": {
+            "Correct dataset shape": true,
+            "Column names and order preserved": true,
+            "All data types restored": true,
+            "Total missing values preserved": true,
+            "Missing value positions preserved": true,
+            "Categorical domains and dtypes preserved": true,
+            "Target values preserved": true,
+            "Identifier values preserved": true,
+            "No duplicate identifiers": true,
+            "Complete DataFrame equality": true
+        },
+        "csv_configuration_checks": {
+            "No legitimate empty strings": true,
+            "All 34 columns configured": true,
+            "Complete column coverage": true,
+            "All 11 categorical columns configured": true,
+            "Categorical domains correctly configured": true,
+            "Exact categorical dtypes configured": true
+        },
+        "csv_checks": {
+            "Correct dataset shape": true,
+            "Column names and order preserved": true,
+            "All data types restored": true,
+            "Total missing values preserved": true,
+            "Missing value positions preserved": true,
+            "Categorical domains and dtypes preserved": true,
+            "Target values preserved": true,
+            "Identifier values preserved": true,
+            "No duplicate identifiers": true,
+            "Complete DataFrame equality": true
+        },
+        "cross_file_checks": {
+            "Dataset name consistency": true,
+            "Schema row count consistency": true,
+            "Schema column count consistency": true,
+            "Quality report row count consistency": true,
+            "Quality report column count consistency": true,
+            "Engineering dataset shape consistency": true,
+            "Column order consistency": true,
+            "Complete schema column coverage": true,
+            "Target column consistency": true,
+            "Identifier column consistency": true,
+            "Candidate predictor count consistency": true,
+            "Candidate predictor names consistency": true,
+            "Missing value count consistency": true,
+            "Derived feature count consistency": true,
+            "Derived feature names consistency": true,
+            "Derived features exist in dataset": true,
+            "No target-dependent derived features": true,
+            "No identifier-dependent derived features": true,
+            "All derived feature formulas validated": true,
+            "Dataset ready for partitioning": true
+        }
+    }
+}

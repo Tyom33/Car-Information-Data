@@ -1,0 +1,610 @@
+{
+    "metadata_version": "1.0.0",
+    "dataset_name": "car_price_feature_engineered",
+    "created_at_utc": "2026-12-13T12:05:58.151672+00:00",
+    "dataset_shape": {
+        "rows": 18574,
+        "columns": 34
+    },
+    "feature_composition": {
+        "original_predictors": 17,
+        "missing_value_indicators": 6,
+        "anomaly_indicators": 1,
+        "engineered_predictors": 8,
+        "total_derived_features": 15,
+        "total_candidate_predictors": 32
+    },
+    "global_parameters": {
+        "vehicle_age_reference_year": 2022,
+        "modern_vehicle_year_threshold": 2010,
+        "minimum_vehicle_age_denominator": 1,
+        "electric_fuel_type": "Electric",
+        "hybrid_fuel_types": [
+            "Hybrid",
+            "Plug-in Hybrid"
+        ],
+        "manufacturer_model_separator": " | ",
+        "logarithm_offset": 1
+    },
+    "feature_generation_order": [
+        {
+            "stage": 1,
+            "name": "Data quality indicators",
+            "features": [
+                "Mileage_missing",
+                "Engine_volume_missing",
+                "Prod_year_missing",
+                "Cylinders_missing",
+                "Levy_missing",
+                "Airbags_missing",
+                "Modern_zero_airbags"
+            ]
+        },
+        {
+            "stage": 2,
+            "name": "Independent engineered predictors",
+            "features": [
+                "Vehicle_age",
+                "Manufacturer_Model",
+                "Engine_volume_per_cylinder",
+                "Is_electric",
+                "Is_hybrid",
+                "Log_mileage",
+                "Log_levy"
+            ]
+        },
+        {
+            "stage": 3,
+            "name": "Dependent engineered predictors",
+            "features": [
+                "Mileage_per_year"
+            ]
+        }
+    ],
+    "derived_features": {
+        "Mileage_missing": {
+            "feature_group": "data_quality_indicators",
+            "feature_type": "binary",
+            "dtype": "int8",
+            "source_features": [
+                "Mileage"
+            ],
+            "transformation": "Missing value indicator",
+            "formula": "isna(Mileage).astype(int8)",
+            "value_mapping": {
+                "0": "Source value is available",
+                "1": "Source value is missing"
+            },
+            "positive_count": 705,
+            "negative_count": 17869,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before imputation",
+            "original_source_features": [
+                "Mileage"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Engine_volume_missing": {
+            "feature_group": "data_quality_indicators",
+            "feature_type": "binary",
+            "dtype": "int8",
+            "source_features": [
+                "Engine volume"
+            ],
+            "transformation": "Missing value indicator",
+            "formula": "isna(Engine volume).astype(int8)",
+            "value_mapping": {
+                "0": "Source value is available",
+                "1": "Source value is missing"
+            },
+            "positive_count": 46,
+            "negative_count": 18528,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before imputation",
+            "original_source_features": [
+                "Engine volume"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Prod_year_missing": {
+            "feature_group": "data_quality_indicators",
+            "feature_type": "binary",
+            "dtype": "int8",
+            "source_features": [
+                "Prod. year"
+            ],
+            "transformation": "Missing value indicator",
+            "formula": "isna(Prod. year).astype(int8)",
+            "value_mapping": {
+                "0": "Source value is available",
+                "1": "Source value is missing"
+            },
+            "positive_count": 17,
+            "negative_count": 18557,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before imputation",
+            "original_source_features": [
+                "Prod. year"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Cylinders_missing": {
+            "feature_group": "data_quality_indicators",
+            "feature_type": "binary",
+            "dtype": "int8",
+            "source_features": [
+                "Cylinders"
+            ],
+            "transformation": "Missing value indicator",
+            "formula": "isna(Cylinders).astype(int8)",
+            "value_mapping": {
+                "0": "Source value is available",
+                "1": "Source value is missing"
+            },
+            "positive_count": 123,
+            "negative_count": 18451,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before imputation",
+            "original_source_features": [
+                "Cylinders"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Levy_missing": {
+            "feature_group": "data_quality_indicators",
+            "feature_type": "binary",
+            "dtype": "int8",
+            "source_features": [
+                "Levy"
+            ],
+            "transformation": "Missing value indicator",
+            "formula": "isna(Levy).astype(int8)",
+            "value_mapping": {
+                "0": "Source value is available",
+                "1": "Source value is missing"
+            },
+            "positive_count": 5434,
+            "negative_count": 13140,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before imputation",
+            "original_source_features": [
+                "Levy"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Airbags_missing": {
+            "feature_group": "data_quality_indicators",
+            "feature_type": "binary",
+            "dtype": "int8",
+            "source_features": [
+                "Airbags"
+            ],
+            "transformation": "Missing value indicator",
+            "formula": "isna(Airbags).astype(int8)",
+            "value_mapping": {
+                "0": "Source value is available",
+                "1": "Source value is missing"
+            },
+            "positive_count": 5,
+            "negative_count": 18569,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before imputation",
+            "original_source_features": [
+                "Airbags"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Modern_zero_airbags": {
+            "feature_group": "data_quality_indicators",
+            "feature_type": "binary",
+            "dtype": "int8",
+            "source_features": [
+                "Prod. year",
+                "Airbags"
+            ],
+            "transformation": "Domain-based anomaly indicator",
+            "formula": "(Prod. year >= 2010) & (Airbags == 0)",
+            "parameters": {
+                "modern_year_threshold": 2010,
+                "airbag_threshold": 0
+            },
+            "value_mapping": {
+                "0": "Anomaly condition not detected",
+                "1": "Modern vehicle with zero reported airbags"
+            },
+            "missing_value_handling": "Missing source values do not trigger the indicator.",
+            "positive_count": 1742,
+            "negative_count": 16832,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before imputation",
+            "original_source_features": [
+                "Airbags",
+                "Prod. year"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Vehicle_age": {
+            "source_features": [
+                "Prod. year"
+            ],
+            "transformation": "Vehicle age calculation",
+            "formula": "2022 - Prod. year",
+            "parameters": {
+                "reference_year": 2022
+            },
+            "missing_value_handling": "Preserve missing production years as NaN.",
+            "purpose": "Represent vehicle age relative to the dataset reference year.",
+            "feature_group": "engineered_predictors",
+            "feature_type": "continuous",
+            "dtype": "float64",
+            "missing_count": 17,
+            "unique_count": 49,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before preprocessing",
+            "original_source_features": [
+                "Prod. year"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Manufacturer_Model": {
+            "source_features": [
+                "Manufacturer",
+                "Model"
+            ],
+            "transformation": "Categorical feature combination",
+            "formula": "Manufacturer + ' | ' + Model",
+            "parameters": {
+                "separator": " | "
+            },
+            "missing_value_handling": "Source categorical values are complete in the current dataset.",
+            "purpose": "Distinguish model names across manufacturers.",
+            "feature_group": "engineered_predictors",
+            "feature_type": "categorical",
+            "dtype": "category",
+            "missing_count": 0,
+            "unique_count": 1518,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before preprocessing",
+            "original_source_features": [
+                "Manufacturer",
+                "Model"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Mileage_per_year": {
+            "source_features": [
+                "Mileage",
+                "Vehicle_age"
+            ],
+            "transformation": "Age-adjusted mileage",
+            "formula": "Mileage / max(Vehicle_age, 1)",
+            "parameters": {
+                "minimum_age_denominator": 1
+            },
+            "missing_value_handling": "Preserve NaN when mileage or vehicle age is unavailable.",
+            "purpose": "Represent average annual vehicle usage.",
+            "feature_group": "engineered_predictors",
+            "feature_type": "continuous",
+            "dtype": "float64",
+            "missing_count": 716,
+            "unique_count": 9320,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before preprocessing",
+            "original_source_features": [
+                "Mileage",
+                "Prod. year"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Engine_volume_per_cylinder": {
+            "source_features": [
+                "Engine volume",
+                "Cylinders",
+                "Fuel type"
+            ],
+            "transformation": "Engine displacement normalization",
+            "formula": "0 for electric vehicles; otherwise Engine volume / Cylinders for positive cylinder counts",
+            "parameters": {
+                "electric_fuel_type": "Electric",
+                "electric_vehicle_value": 0
+            },
+            "missing_value_handling": "Preserve NaN for unavailable or invalid combustion engine specifications.",
+            "purpose": "Represent engine displacement per cylinder.",
+            "feature_group": "engineered_predictors",
+            "feature_type": "continuous",
+            "dtype": "float64",
+            "missing_count": 166,
+            "unique_count": 97,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before preprocessing",
+            "original_source_features": [
+                "Cylinders",
+                "Engine volume",
+                "Fuel type"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Is_electric": {
+            "source_features": [
+                "Fuel type"
+            ],
+            "transformation": "Binary fuel type indicator",
+            "formula": "(Fuel type == 'Electric').astype(int8)",
+            "parameters": {
+                "electric_fuel_type": "Electric"
+            },
+            "missing_value_handling": "Source fuel type is complete in the current dataset.",
+            "purpose": "Identify fully electric vehicles.",
+            "feature_group": "engineered_predictors",
+            "feature_type": "binary",
+            "dtype": "int8",
+            "missing_count": 0,
+            "unique_count": 2,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before preprocessing",
+            "original_source_features": [
+                "Fuel type"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Is_hybrid": {
+            "source_features": [
+                "Fuel type"
+            ],
+            "transformation": "Binary fuel type indicator",
+            "formula": "Fuel type.isin(['Hybrid', 'Plug-in Hybrid'])",
+            "parameters": {
+                "hybrid_fuel_types": [
+                    "Hybrid",
+                    "Plug-in Hybrid"
+                ]
+            },
+            "missing_value_handling": "Source fuel type is complete in the current dataset.",
+            "purpose": "Identify hybrid and plug-in hybrid vehicles.",
+            "feature_group": "engineered_predictors",
+            "feature_type": "binary",
+            "dtype": "int8",
+            "missing_count": 0,
+            "unique_count": 2,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before preprocessing",
+            "original_source_features": [
+                "Fuel type"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Log_mileage": {
+            "source_features": [
+                "Mileage"
+            ],
+            "transformation": "Natural logarithm transformation",
+            "formula": "log1p(Mileage)",
+            "parameters": {
+                "logarithm_base": "e",
+                "offset": 1
+            },
+            "missing_value_handling": "Preserve missing mileage values as NaN.",
+            "purpose": "Reduce numerical skewness and compress large mileage values.",
+            "feature_group": "engineered_predictors",
+            "feature_type": "continuous",
+            "dtype": "float64",
+            "missing_count": 705,
+            "unique_count": 7618,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before preprocessing",
+            "original_source_features": [
+                "Mileage"
+            ],
+            "dependency_audit_passed": true
+        },
+        "Log_levy": {
+            "source_features": [
+                "Levy"
+            ],
+            "transformation": "Natural logarithm transformation",
+            "formula": "log1p(Levy)",
+            "parameters": {
+                "logarithm_base": "e",
+                "offset": 1
+            },
+            "missing_value_handling": "Preserve missing levy values as NaN.",
+            "purpose": "Reduce numerical skewness and compress large levy values.",
+            "feature_group": "engineered_predictors",
+            "feature_type": "continuous",
+            "dtype": "float64",
+            "missing_count": 5434,
+            "unique_count": 556,
+            "target_dependency": false,
+            "identifier_dependency": false,
+            "requires_fitting": false,
+            "generation_stage": "After data cleaning and before preprocessing",
+            "original_source_features": [
+                "Levy"
+            ],
+            "dependency_audit_passed": true
+        }
+    },
+    "formula_validation": {
+        "missing_indicator_checks": {
+            "Mileage_missing": true,
+            "Engine_volume_missing": true,
+            "Prod_year_missing": true,
+            "Cylinders_missing": true,
+            "Levy_missing": true,
+            "Airbags_missing": true
+        },
+        "anomaly_indicator_mismatches": 0,
+        "engineered_feature_checks": [
+            {
+                "Feature": "Vehicle_age",
+                "Compared Records": 18574,
+                "Matching Records": 18574,
+                "Mismatches": 0,
+                "Passed": true
+            },
+            {
+                "Feature": "Manufacturer_Model",
+                "Compared Records": 18574,
+                "Matching Records": 18574,
+                "Mismatches": 0,
+                "Passed": true
+            },
+            {
+                "Feature": "Mileage_per_year",
+                "Compared Records": 18574,
+                "Matching Records": 18574,
+                "Mismatches": 0,
+                "Passed": true
+            },
+            {
+                "Feature": "Engine_volume_per_cylinder",
+                "Compared Records": 18574,
+                "Matching Records": 18574,
+                "Mismatches": 0,
+                "Passed": true
+            },
+            {
+                "Feature": "Is_electric",
+                "Compared Records": 18574,
+                "Matching Records": 18574,
+                "Mismatches": 0,
+                "Passed": true
+            },
+            {
+                "Feature": "Is_hybrid",
+                "Compared Records": 18574,
+                "Matching Records": 18574,
+                "Mismatches": 0,
+                "Passed": true
+            },
+            {
+                "Feature": "Log_mileage",
+                "Compared Records": 18574,
+                "Matching Records": 18574,
+                "Mismatches": 0,
+                "Passed": true
+            },
+            {
+                "Feature": "Log_levy",
+                "Compared Records": 18574,
+                "Matching Records": 18574,
+                "Mismatches": 0,
+                "Passed": true
+            }
+        ],
+        "engineered_values_compared": 148592,
+        "engineered_value_mismatches": 0,
+        "total_validated_formulas": 15,
+        "all_formulas_passed": true
+    },
+    "dependency_validation": {
+        "documented_features": 15,
+        "target_dependent_features": 0,
+        "identifier_dependent_features": 0,
+        "features_requiring_fitting": 0,
+        "all_dependency_audits_passed": true,
+        "generation_order_checks": {
+            "Mileage_missing": true,
+            "Engine_volume_missing": true,
+            "Prod_year_missing": true,
+            "Cylinders_missing": true,
+            "Levy_missing": true,
+            "Airbags_missing": true,
+            "Modern_zero_airbags": true,
+            "Vehicle_age": true,
+            "Manufacturer_Model": true,
+            "Engine_volume_per_cylinder": true,
+            "Is_electric": true,
+            "Is_hybrid": true,
+            "Log_mileage": true,
+            "Log_levy": true,
+            "Mileage_per_year": true
+        }
+    },
+    "metadata_validation": {
+        "total_checks": 14,
+        "passed_checks": 14,
+        "failed_checks": 0,
+        "checks": {
+            "All 15 derived features documented": true,
+            "All 6 missing indicators documented": true,
+            "Anomaly indicator documented": true,
+            "All 8 engineered predictors documented": true,
+            "Complete derived feature coverage": true,
+            "All missing indicator formulas valid": true,
+            "Anomaly indicator formula valid": true,
+            "All engineered predictor formulas valid": true,
+            "All source features exist": true,
+            "No target dependencies": true,
+            "No identifier dependencies": true,
+            "No fitting required": true,
+            "All dependency audits passed": true,
+            "All data types correctly documented": true
+        }
+    },
+    "engineering_policies": {
+        "feature_generation": {
+            "deterministic_transformations": true,
+            "requires_fitting": false,
+            "generate_after_data_cleaning": true,
+            "generate_before_imputation": true,
+            "preserve_missing_value_indicators": true,
+            "preserve_missing_numerical_values": true
+        },
+        "data_leakage_prevention": {
+            "target_used_in_derived_features": false,
+            "identifier_used_in_derived_features": false,
+            "exclude_identifier_from_model_inputs": true,
+            "fit_imputation_on_training_data_only": true,
+            "fit_scaling_on_training_data_only": true,
+            "fit_encoding_on_training_data_only": true,
+            "fit_feature_selection_on_training_data_only": true,
+            "use_out_of_fold_target_encoding_if_applied": true,
+            "use_group_based_data_partitioning": true
+        },
+        "inference_consistency": {
+            "reuse_feature_generation_formulas": true,
+            "reuse_feature_generation_parameters": true,
+            "reuse_feature_generation_order": true,
+            "reuse_training_preprocessing_pipeline": true,
+            "validate_input_schema": true,
+            "handle_unseen_categories": true,
+            "reference_year_policy_requires_review": true,
+            "levy_availability_requires_review": true
+        },
+        "feature_selection": {
+            "candidate_predictors_retained": 32,
+            "derived_features_retained": 15,
+            "final_feature_selection_completed": false,
+            "model_specific_feature_selection": true
+        }
+    }
+}
