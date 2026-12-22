@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Serialized model artifacts
+artifacts/*.pkl
+artifacts/*.pkl.gz
